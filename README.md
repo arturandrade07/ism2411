@@ -16,6 +16,8 @@ Each folder corresponds to one module.
 - week07/ — Functions: calculate_tax, apply_discount, final_price
 - week08/ — Git: first GitHub submission
 - week10/ — Lists: inventory list manager
+- week11/ - Dictionaries
+- week12/ - Files and CSV
 
 ## How to Run
 
