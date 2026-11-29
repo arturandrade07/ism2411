@@ -1,28 +1,27 @@
-"""
-ISM2411 Lab 14 - Clean a Messy Sales CSV
-Run from this folder with: python3 clean.py
-
-REFLECTION
-1. Which cleaning decision (drop, fill, or flag) is most ambiguous?
-   Filling is the most ambiguous. Filling missing quantity_sold with the
-   average invents a number for an order we never saw, and that number feeds
-   straight into revenue. Before doing this on real data I would want to know
-   why the value is missing (a system error, or an order that was cancelled?)
-   and whether the original order records could be looked up instead.
-
-2. Would someone new to the dataset understand my decisions?
-   I tried to write every comment as "what + why", for example explaining
-   that the 9999 quantities are placeholders and that negative prices are
-   returns, not just that I dropped or kept rows.
-
-3. Most surprising thing after describe()?
-   The quantity_sold column. Its max was 9,999 and its standard deviation
-   was far larger than its mean, while the median order was only 3 units.
-   Just 3 placeholder rows pushed the mean quantity to about 11.4; after
-   dropping them it fell to about 5.1. It showed me that a few bad values can
-   make an average misleading, so I should compare the mean with the median
-   before trusting it.
-"""
+# ISM2411 Lab 14 - Clean a Messy Sales CSV
+# Run with: python3 clean.py
+#
+# REFLECTION
+# 1. Which cleaning decision (drop, fill, or flag) is most ambiguous?
+#    Filling. Filling a missing quantity_sold with the average (5 units)
+#    invents a number for an order we never actually saw, and that number
+#    goes straight into revenue. Before doing this on real data I would want
+#    to know why the value is missing (a system error, or a cancelled
+#    order?) and whether the original order record could be looked up.
+#
+# 2. Would someone who did not know the dataset understand my decisions?
+#    I went back through my comments and made sure each one says why, not
+#    just what. For example, instead of only "drop 9999 rows", the comment
+#    explains that 9999 is a placeholder and would inflate revenue, and the
+#    negative prices are explained as returns so nobody deletes them later.
+#
+# 3. What did I notice after describe() that I did not expect?
+#    The quantity_sold column. Its max was 9,999 and its standard deviation
+#    (about 253) was far larger than its mean, while the median order was
+#    only 3 units. Just 3 placeholder rows pushed the mean quantity to about
+#    11.4; after dropping them it fell to about 5.1. A few bad values can
+#    make an average misleading, so I should compare the mean with the
+#    median before trusting it.
 
 import pandas as pd
 
@@ -123,9 +122,11 @@ print(df.describe())
 #    money refunded to customers. They are real transactions, so they stay.
 # 3. quantity_sold has a minimum of 0. An order of zero units could be a
 #    cancelled order; it adds $0 revenue, so it is kept but worth asking about.
-# 4. revenue's mean is much higher than its median, partly because of the
-#    9999 rows and partly because a few expensive items (furniture,
-#    electronics) are bought in larger quantities.
+# 4. revenue's mean (about $420) is about three times its median (about
+#    $144). Part of that is the 9999 rows, but even without them the data is
+#    skewed: most orders are cheap office supplies and paper, while a smaller
+#    number of electronics and furniture orders cost hundreds or thousands of
+#    dollars and pull the average up.
 
 # Act on the clear error: drop the 9999 placeholder rows, since their revenue
 # is fake and would distort every total and average.
