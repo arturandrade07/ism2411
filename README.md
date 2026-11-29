@@ -18,6 +18,7 @@ Each folder corresponds to one module.
 - week10/ — Lists: inventory list manager
 - week11/ - Dictionaries
 - week12/ - Files and CSV
+- week13/ - Intro to pandas: retail sales explorer
 
 ## How to Run
 
