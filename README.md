@@ -19,6 +19,7 @@ Each folder corresponds to one module.
 - week11/ - Dictionaries
 - week12/ - Files and CSV
 - week13/ - Intro to pandas: retail sales explorer
+- week14/ - Data cleaning: messy sales CSV
 
 ## How to Run
 
