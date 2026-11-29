@@ -21,6 +21,8 @@
 #    Excel I would repeat the sorting and filtering by hand, which is slow
 #    and easy to get wrong, and it gets harder as the file grows.
 
+import os
+
 import pandas as pd
 
 # Exercise 1 - Load it
@@ -68,3 +70,8 @@ print("Subset shape:", subset.shape)
 print("\n=== Exercise 8: Save ===")
 df.to_csv("data/explored.csv", index=False)
 print("Saved data/explored.csv")
+
+# Confirm the file exists and the header row looks right
+print("File exists:", os.path.exists("data/explored.csv"))
+with open("data/explored.csv") as f:
+    print("Header row:", f.readline().strip())
