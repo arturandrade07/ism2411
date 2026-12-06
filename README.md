@@ -13,21 +13,24 @@ Each folder corresponds to one module.
 
 ## Modules
 
-- week07/ — Functions: calculate_tax, apply_discount, final_price
-- week08/ — Git: first GitHub submission
-- week10/ — Lists: inventory list manager
-- week11/ - Dictionaries
-- week12/ - Files and CSV
-- week13/ - Intro to pandas: retail sales explorer
-- week14/ - Data cleaning: messy sales CSV
+- week07/ — Functions: `functions.py` builds calculate_tax, apply_discount, and final_price, and fixes the bugs in broken sales code
+- week08/ — Git: first GitHub submission (reflection below)
+- week10/ — Lists: `inventory.py` is an inventory list manager (indexing, slicing, adding, removing, sorting, tuples)
+- week11/ — Dictionaries: `customers.py` stores customers, a catalog, and transactions, applies tier discounts with .get(), and totals sales by region
+- week12/ — Files and CSV: `sales.py` reads data/sales.csv, writes data/cleaned.csv, and logs each run to data/run_log.txt
+- week13/ — Intro to pandas: `explore.py` is a retail sales explorer that writes data/explored.csv
+- week14/ — Data cleaning: `clean.py` cleans data/messy_sales.csv and writes data/clean_sales.csv
+- Lab 15 — Aggregate & Chart: in its own repo, [ism2411-lab15](https://github.com/arturandrade07/ism2411-lab15)
 
 ## How to Run
 
-Each script is standalone. Open a terminal and run:
+Each script is standalone. Open a terminal, go into the week's folder, and run the script there (weeks 12–14 read files from their own `data/` folder):
 
 ```
-python3 week07/functions.py
+cd week07
+python3 functions.py
 ```
+
 # Reflection
 
 # 1. Commit history
